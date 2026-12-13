@@ -8,8 +8,6 @@ const nextConfig = {
       'avatars.githubusercontent.com',
       // google login
       'lh3.googleusercontent.com',
-      // twitter login
-      'pbs.twimg.com',
     ],
   },
 };

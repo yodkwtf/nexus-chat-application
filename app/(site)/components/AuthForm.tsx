@@ -109,7 +109,7 @@ const AuthForm = () => {
 
   return (
     <section className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-      <div className="bg-white px-4 py-8 shadow sm:rounded-lg sm:px-10">
+      <div className="bg-white px-6 py-8 shadow-xl ring-1 ring-gray-900/5 rounded-2xl sm:px-10">
         {/* Auth Form (Login/Register) */}
         <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
           {variant === 'REGISTER' && (
@@ -154,25 +154,27 @@ const AuthForm = () => {
         <article className="mt-6">
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300" />
+              <div className="w-full border-t border-slate-200" />
             </div>
 
             <div className="relative flex justify-center text-sm">
-              <span className="bg-white px-2 text-gray-500">
+              <span className="bg-white px-3 text-slate-400">
                 Or continue with
               </span>
             </div>
           </div>
 
-          <div className="mt-6 flex gap-2">
+          <div className="mt-6 flex gap-3">
             <AuthSocialButton
               icon={BsGithub}
+              label="GitHub"
               onClick={() => socialAction('github')}
               disabled={isLoading}
               isLoading={socialProvider === 'github'}
             />
             <AuthSocialButton
               icon={BsGoogle}
+              label="Google"
               onClick={() => socialAction('google')}
               disabled={isLoading}
               isLoading={socialProvider === 'google'}

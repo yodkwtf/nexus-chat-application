@@ -18,6 +18,7 @@ const AuthForm = () => {
   const router = useRouter();
   const [variant, setVariant] = useState<Variant>('LOGIN');
   const [isLoading, setIsLoading] = useState(false);
+  const [socialProvider, setSocialProvider] = useState<string | null>(null);
 
   useEffect(() => {
     if (session?.status === 'authenticated') {
@@ -69,6 +70,7 @@ const AuthForm = () => {
         .then((res) => {
           if (res?.error) {
             toast.error(res.error);
+            setIsLoading(false);
           }
 
           if (res?.ok && !res?.error) {
@@ -76,12 +78,13 @@ const AuthForm = () => {
             router.push('/users');
           }
         })
-        .finally(() => setIsLoading(false));
+        .catch(() => setIsLoading(false));
     }
   };
 
   const socialAction = (action: string) => {
     setIsLoading(true);
+    setSocialProvider(action);
 
     signIn(action, {
       redirect: false,
@@ -93,9 +96,15 @@ const AuthForm = () => {
 
         if (res?.ok && !res?.error) {
           toast.success('Entering Nexus!');
+          router.push('/users');
+          return;
         }
       })
-      .finally(() => setIsLoading(false));
+      .catch(() => {})
+      .finally(() => {
+        setIsLoading(false);
+        setSocialProvider(null);
+      });
   };
 
   return (
@@ -130,7 +139,12 @@ const AuthForm = () => {
           />
 
           <div>
-            <Button disabled={isLoading} type="submit" fullWidth>
+            <Button
+              disabled={isLoading}
+              isLoading={isLoading && socialProvider === null}
+              type="submit"
+              fullWidth
+            >
               {variant === 'REGISTER' ? 'Sign up' : 'Sign in'}
             </Button>
           </div>
@@ -154,10 +168,14 @@ const AuthForm = () => {
             <AuthSocialButton
               icon={BsGithub}
               onClick={() => socialAction('github')}
+              disabled={isLoading}
+              isLoading={socialProvider === 'github'}
             />
             <AuthSocialButton
               icon={BsGoogle}
               onClick={() => socialAction('google')}
+              disabled={isLoading}
+              isLoading={socialProvider === 'google'}
             />
           </div>
         </article>
